@@ -26,10 +26,10 @@ p{margin:0}
 #start dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px;max-width:30em}
 #start dt{font-weight:700}#start dd{margin:0;color:var(--dim)}
 </style>
-<nav id="top"><button id="bGear">釣具</button><button id="bBook">圖鑑</button><button id="bSnd" aria-pressed="true">聲音：開</button><button id="bTilt" aria-pressed="true" hidden>體感：開</button></nav>
+<nav id="top"><button id="bGear">釣具</button><button id="bBook">背包</button><button id="bSnd" aria-pressed="true">聲音：開</button><button id="bTilt" aria-pressed="true" hidden>體感：開</button></nav>
 <section id="start"><h1>巨釣群島</h1>
 <p>清晨的棧橋、一支釣竿、三種個性不同的魚。還有，水裡不只你想要牠們。</p>
-<dl><dt>拋竿、收線</dt><dd id="howP">按住滑鼠或空白鍵</dd><dt>控制竿子</dt><dd id="howS">上下左右移動滑鼠，或 W、A、S、D 鍵</dd><dt>搏魚</dt><dd id="howD">看圖示應對魚的動作。空檔時揚竿，再邊放低邊收線</dd></dl>
+<dl><dt>拋竿、收線</dt><dd id="howP">按住滑鼠或空白鍵</dd><dt>控制竿子</dt><dd id="howS">上下左右移動滑鼠，或 W、A、S、D 鍵</dd><dt>搏魚</dt><dd id="howD">看圖示應對，連續做對 3 次就有道具。空檔時揚竿，再邊放低邊收線</dd></dl>
 <p id="tiltMsg" style="font-size:15px" hidden></p><div id="goWeb" hidden><button id="bCopy">複製連結</button><p id="cpMsg" style="font-size:13px;margin-top:6px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p></div><button class="go" id="bStart" disabled>載入中</button></section>
 
 <style>
@@ -43,7 +43,10 @@ p{margin:0}
 #bar i{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #0009}
 #bar b{position:absolute;top:100%;margin:2px 0 0 -6px;border:6px solid transparent;border-bottom-color:var(--ink);border-top:0}
 #row{white-space:nowrap;display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
-#bar{margin-bottom:12px}.mt{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;text-align:left}.mt u{height:7px;background:#0008;border-radius:4px;overflow:hidden}.mt s{display:block;height:100%;width:100%;background:var(--ok)}#mHk{background:var(--ink)}#mHk.low{background:var(--hot)}
+#bar{margin-bottom:12px}.mt{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;text-align:left}.mt u{height:7px;background:#0008;border-radius:4px;overflow:hidden}.mt s{display:block;height:100%;width:100%;background:var(--ok)}#fIt i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);margin-left:5px;vertical-align:-1px}#fIt i.on{background:var(--hot);border-color:var(--hot)}
+@media(pointer:coarse){#fight{grid-template-columns:minmax(0,1fr);padding:8px 14px}#fight button,#bar b{display:none}#bar{height:12px}}
+.loot{display:flex;flex-wrap:wrap;gap:8px}.loot figure{margin:0;width:92px;text-align:center;font-size:13px}.loot img{width:92px;height:70px;object-fit:contain;display:block}
+#bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:1080px;margin:0 auto 26px}#bag div{font-size:14px;color:var(--dim)}#bag img{width:100%;max-width:200px;display:block}#bag b{display:block;color:var(--ink);font-size:17px}#bag .no img{filter:brightness(.25)}#book h2.k{max-width:1080px;margin:0 auto 8px;font-size:26px}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(20,6,2,.85) 105%)}
 #cue{display:grid;justify-items:center;gap:2px}#cue svg{width:104px;height:104px;overflow:visible}#cue strong{font-size:27px;line-height:1.2;text-shadow:0 1px 3px #000c,0 0 14px #000a}
 #cue circle{fill:rgba(18,27,32,.72);stroke:#0006;stroke-width:7}#cue .tm{fill:none;stroke:var(--hot);stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%}#cue g{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
@@ -51,7 +54,7 @@ p{margin:0}
 </style>
 <div id="vig" aria-hidden="true"></div>
 <section id="hud" hidden><div id="cue" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="tm" cx="50" cy="50" r="44" pathLength="100"/><g></g></svg><strong></strong></div><p id="hint" aria-live="polite"></p><div id="cast" hidden><i></i></div>
-<div id="fight" hidden><button id="dm" aria-label="放鬆卸力">−</button><div><div id="row"><span id="fDist"></span><span id="fTen"></span></div><div id="bar"><i></i><b></b></div><div class="mt"><span>魚的體力</span><u><s id="mSt"></s></u></div><div class="mt"><span>釣組耐久</span><u><s id="mHk"></s></u></div></div><button id="dp" aria-label="鎖緊卸力">＋</button></div></section>
+<div id="fight" hidden><button id="dm" aria-label="放鬆卸力">−</button><div><div id="row"><span id="fDist"></span><span id="fIt"></span></div><div id="bar"><i></i><b></b></div><div class="mt"><span>魚的體力</span><u><s id="mSt"></s></u></div></div><button id="dp" aria-label="鎖緊卸力">＋</button></div></section>
 
 <style>
 .card{position:fixed;z-index:4;background:var(--panel);border-radius:6px;padding:20px 22px}
@@ -63,7 +66,7 @@ p{margin:0}
 #gear .r{display:grid;grid-template-columns:5em 1fr;gap:10px;align-items:center;font-size:14px}#gear .r u{height:7px;background:#0007;border-radius:4px;display:block}#gear .r u s{display:block;height:100%;background:var(--ok);border-radius:4px}
 .tag{position:fixed;left:0;top:0;z-index:3;font-size:14px;padding:1px 8px;background:var(--panel);border-radius:3px;pointer-events:none;white-space:nowrap}
 #lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}#lines line{stroke:#f6f1e6;stroke-width:1.2}
-#book{inset:0;border-radius:0;background:rgba(16,25,30,.95);overflow:auto;padding:24px max(5vw,16px);z-index:5}
+#book{inset:0;border-radius:0;background:#10191e;overflow:auto;padding:24px max(5vw,16px);z-index:5}
 #book header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 12px;max-width:1080px}#book h2{font-size:34px}
 #book article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1080px;margin:0 auto;border-top:1px solid var(--rule);padding:14px 0}
 #book canvas{width:100%;display:block}#book h3{font:900 25px "Noto Serif TC",serif;margin:0}#book em{color:var(--dim);font-size:14px}#book strong{display:block;margin-top:6px}
@@ -72,7 +75,7 @@ p{margin:0}
 <section id="catch" class="card" hidden></section>
 <section id="gear" class="card" hidden><h2>釣具</h2><div class="btns" id="gSel"></div><p id="gTxt"></p><div id="gBar"></div><p style="font-size:13px;color:var(--dim)">拖曳可以旋轉，滾輪可以拉近。</p><button class="go" id="gClose">用這組出竿</button></section>
 <svg id="lines" hidden aria-hidden="true"></svg><div id="tags"></div>
-<section id="book" class="card" hidden><header><h2>魚類圖鑑</h2><button id="kClose">關閉</button></header><div id="kList"></div></section>
+<section id="book" class="card" hidden><header><h2>背包</h2><button id="kClose">關閉</button></header><p style="max-width:1080px;margin:0 auto 14px;font-size:14px;color:var(--dim)">搏魚時連續做對 3 次就能得到道具。這些道具會留到之後登島，用來對付恐龍。</p><div id="bag"></div><h2 class="k">魚類圖鑑</h2><div id="kList"></div></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -460,36 +463,48 @@ const pick=d=>{const w=Object.entries(SP).map(([k,s])=>[k,s.near*(1-ss(10,30,d))
 function down(){audio();if(S.hold)return;S.hold=true;if(S.m==='idle'){mode('charge');S.pow=0}else if(S.m==='bite')hook();else if(S.m==='wait'&&S.nib>0){S.nib=0;S.next=S.t+rr(3,6);hint('太早了，魚被嚇跑。再等一下')}}
 function up(){S.hold=false;if(S.m==='charge'){mode('fly');S.D=9+S.pow*21;S.ang=S.steer*.42;S.dist=S.D;hint('');burst(1800,.8,.35,.8)}}
 function hook(){const k=S.force||pick(S.dist),s=SP[k],nv=(log.n||0)<1,q=nv?.12:Math.random()<.2?rr2(.78,1):Math.pow(Math.random(),1.25)*.78,len=s.min+(s.max-s.min)*q,kg=s.w*len**3/1000;
- const rank=q>.77?2:q>.36?1:0,f=S.fish={k,s,len,kg,g:FISH[k],rank,P:s.p*(.72+.5*q),st:1,hk:1,mode:'run',mt:0,dir:k==='bream'?1:Math.random()<.5?-1:1,ev:null,gap:nv?1.6:rr2(.7,1.3),last:'',streak:0,best:0,good:0,act:1,q:[],t0:T,bank:0,lift:S.lift,cause:'',ez:(log.n||0)<2?1.4:(log.n||0)<5?1.15:1,slack:0,msg:1.4,rt:0,
+ const rank=q>.77?2:q>.36?1:0,f=S.fish={k,s,len,kg,g:FISH[k],rank,P:s.p*(.72+.5*q),st:1,mode:'run',mt:0,dir:k==='bream'?1:Math.random()<.5?-1:1,ev:null,gap:nv?1.6:rr2(.7,1.3),last:'',streak:0,best:0,good:0,fail:0,miss:0,push:0,loot:[],act:1,q:[],t0:T,bank:0,lift:S.lift,cause:'',ez:(log.n||0)<2?1.4:(log.n||0)<5?1.15:1,slack:0,msg:1.4,rt:0,
   sk:(log.n||0)===2||((log.n||0)>2&&Math.random()<(k==='tail'?.34:.22))?rr2(6,11):1e9};
  mode('fight');S.bend=.5;S.shake=.35;splash(.6);spray(S.line.x,S.line.z,22,1);ripple(S.line.x,S.line.z,1);buzz(rank===2?[220,60,220]:180);hint(rank===2?'這條很大！穩住！':'中魚了！',1)}
-function lose(t){hush();calmDown();buzz([60,50,30]);splash(.35);idle(t);S.bend=0;S.ten=0;S.wait=1}
-function land1(){hush();calmDown();buzz([40,60,40,60,90]);const f=S.fish,old=log[f.k],nw=!old||f.len>old.len;log[f.k]={n:(old?.n||0)+1,len:nw?f.len:old.len,kg:nw?f.kg:old.kg};log.n=(log.n||0)+1;save();S.sum=`${Math.round(T-f.t0)} 秒釣起${f.best>1?`，最多連續應對 ${f.best} 次`:''}${f.away?'，還從鯊魚嘴邊搶了回來':''}。`;splash(.5);mode('catch');f.rot=0;f.g.visible=true;
- $('catch').innerHTML=`<i>${f.s.lat}</i><h2>${f.s.n}</h2><p class="n">${f.len.toFixed(1)} 公分，${f.kg.toFixed(2)} 公斤</p><p>${nw?(old?'刷新個人紀錄！':'第一次釣到，已登錄圖鑑。'):`個人紀錄是 ${log[f.k].len.toFixed(1)} 公分。`}</p><p>${S.sum}</p><div class="btns"><button class="go" id="cGo">放流，繼續釣</button></div>`;
+function lose(t){hush();calmDown();const lt=S.fish?.loot||[];if(lt.length)t+=`。不過${lt.map(k=>ITEMS[k].n).join('、')}還是你的`;buzz([60,50,30]);splash(.35);idle(t);S.bend=0;S.ten=0;S.wait=1}
+function land1(){hush();calmDown();buzz([40,60,40,60,90]);const f=S.fish,old=log[f.k],nw=!old||f.len>old.len;log[f.k]={n:(old?.n||0)+1,len:nw?f.len:old.len,kg:nw?f.kg:old.kg};log.n=(log.n||0)+1;save();S.sum=`${Math.round(T-f.t0)} 秒釣起${f.best>1?`，最多連續應對 ${f.best} 次`:''}${f.away?'，還從鯊魚嘴邊搶了回來':''}。`;if(f.rank===2)award(1);else if(!log.items||!Object.keys(log.items).length)award(0);splash(.5);mode('catch');f.rot=0;f.g.visible=true;
+ $('catch').innerHTML=`<i>${f.s.lat}</i><h2>${f.s.n}</h2><p class="n">${f.len.toFixed(1)} 公分，${f.kg.toFixed(2)} 公斤</p><p>${nw?(old?'刷新個人紀錄！':'第一次釣到，已登錄圖鑑。'):`個人紀錄是 ${log[f.k].len.toFixed(1)} 公分。`}</p><p>${S.sum}</p>${f.loot.length?`<div class="loot">${f.loot.map(k=>`<figure><img src="${pic(k)}" alt="">${ITEMS[k].n}</figure>`).join('')}</div>`:''}<div class="btns"><button class="go" id="cGo">放流，繼續釣</button></div>`;
  $('cGo').onclick=()=>{splash(.4);const n=log.n;idle();if(n===1||(n>2&&Math.random()<.25)){dino.go();S.quake=6;hint('海岬那邊的樹林裡，有什麼東西走出來了……')}};$('cGo').focus({preventScroll:true})}
 const rr2=(a,b)=>a+(b-a)*Math.random();
 const calmDown=()=>{S.heat=0;S.slow=0;$('cue').hidden=true;$('vig').style.opacity=0;shark.g.visible=false;mood(0,0)};
 /* What the fish does, and the one rod movement that answers it.
    ok() is read all through the event; answering most of it tires the fish, ignoring it wears the tackle. */
 const EV={
- run:{cue:'放開',ic:'let',d:1.7,P:1.3,m:'run',ok:()=>!S.hold,bz:[30,30,30,30,30,30,30],why:'暴衝時硬捲，線撐不住了'},
- left:{cue:'往右壓',ic:'right',d:1.5,P:.85,m:'run',dir:-1,ok:()=>S.steer>.32,bz:[90],why:'沒擋住牠側衝，線被磨斷了'},
- right:{cue:'往左壓',ic:'left',d:1.5,P:.85,m:'run',dir:1,ok:()=>S.steer<-.32,bz:[90],why:'沒擋住牠鑽礁石，線被磨斷了'},
+ run:{cue:'放開',ic:'let',d:1.7,P:1.3,m:'run',ok:()=>!S.hold,bz:[30,30,30,30,30,30,30],why:'暴衝時硬捲，魚掙脫了'},
+ left:{cue:'往右壓',ic:'right',d:1.5,P:.85,m:'run',dir:-1,ok:()=>S.steer>.32,bz:[90],why:'沒擋住牠側衝，魚掙脫了'},
+ right:{cue:'往左壓',ic:'left',d:1.5,P:.85,m:'run',dir:1,ok:()=>S.steer<-.32,bz:[90],why:'沒擋住牠鑽進礁石，魚掙脫了'},
  jump:{cue:'放低',ic:'down',d:1.25,P:.55,m:'jump',ok:()=>S.lift<-.28,bz:[20,50,20],why:'牠跳起來甩頭，把鉤子甩掉了'},
- dive:{cue:'揚竿',ic:'up',d:1.6,P:1,m:'dead',ok:()=>S.lift>.32,bz:[160],why:'牠貼著海底，把線磨斷了'},
+ dive:{cue:'揚竿',ic:'up',d:1.6,P:1,m:'dead',ok:()=>S.lift>.32,bz:[160],why:'牠貼著海底不起來，最後掙脫了'},
  charge:{cue:'快收線',ic:'reel',d:1.5,P:.12,m:'in',ok:()=>S.hold,bz:[25,90,25],why:'牠衝過來時線太鬆，脫鉤了'},
  shake:{cue:'穩住，別動',ic:'still',d:1.6,P:.7,m:'shake',ok:()=>Math.abs(S.steer)<.4&&Math.abs(S.lift)<.4,bz:[25,25,25,25,25,25],why:'牠甩頭時竿子晃太大，脫鉤了'}};
 const DECK={bream:{right:5,dive:4,shake:2,left:1,run:1},bass:{jump:5,shake:3,charge:3,left:2,right:2},tail:{run:5,left:2,right:2,charge:2,dive:2}};
 const IC={left:'<path d="M74 50H28M44 32 26 50l18 18"/>',right:'<path d="M26 50h46M56 32l18 18-18 18"/>',up:'<path d="M50 74V28M32 44l18-18 18 18"/>',down:'<path d="M50 26v46M32 56l18 18 18-18"/>',let:'<circle cx="50" cy="50" r="17" style="fill:none;stroke:inherit"/><path d="M50 18v-4M50 86v-4M18 50h-4M86 50h-4"/>',reel:'<circle cx="50" cy="50" r="17" style="fill:#fff;stroke:none"/><path d="M27 34a28 28 0 0 1 46 0M73 66a28 28 0 0 1-46 0"/>',still:'<path d="M28 41h44M28 59h44"/>'};
+/* Things won by good rod work, kept for the island stage. rare: 1 */
+const ITEMS={bait:{n:'魚腥誘餌罐',d:'丟出去引開猛獸，爭取逃跑時間',rare:0},rope:{n:'麻繩',d:'做陷阱絆倒追來的猛獸，或攀上岩壁',rare:0},torch:{n:'火把',d:'照亮山洞，逼退靠近的猛獸',rare:0},flare:{n:'信號火炬',d:'強光嚇退大型恐龍，只能用一次',rare:1},harpoon:{n:'魚叉',d:'最可靠的防身武器，也能對付大魚',rare:1}};
+const itemG={
+ bait(g){const t=M(0xa9aeb0,1,.28),l=M(0x7d2a1c,.1,.5);add(g,lathe([[0,-.3],[.3,-.3],[.31,-.28],[.3,-.26],[.3,.26],[.31,.28],[.3,.3],[.27,.3],[.27,.27],[0,.27]]),t);add(g,lathe([[.304,-.2],[.304,.2]]),l);add(g,lathe([[.306,-.03],[.306,.05]]),M(0xe6dcc0,0,.6));for(const y of[-.235,.235])add(g,new THREE.TorusGeometry(.303,.008,8,60),t,0,y,0,Math.PI/2);const f=M(0x8d9ba0,.6,.3);for(let i=0;i<7;i++){const o=add(g,new THREE.SphereGeometry(.1,20,12),i%2?f:M(0x9a4a3c,0,.4),Math.cos(i*2.4)*.13,.3+.02*(i%3),Math.sin(i*2.4)*.13,.3,i,.4);o.scale.set(1.3,.4,.6)}const c=add(g,new THREE.CylinderGeometry(.3,.3,.012,48),t,-.27,.52,-.1,0,0,1.15);c.scale.z=1;g.rotation.x=.35},
+ rope(g){const m=new THREE.MeshStandardMaterial({color:0xb49a6c,roughness:.95,bumpMap:ROPE.bumpMap,bumpScale:3});for(let i=0;i<9;i++)add(g,new THREE.TorusGeometry(.34+.03*Math.sin(i*2.1),.036,10,90),m,.015*Math.sin(i*3),-.14+i*.034,0,Math.PI/2+.05*Math.sin(i*1.7),.05*Math.cos(i*2.3),i);tube([[.33,.16,.1],[.45,.13,.3],[.3,-.14,.5],[-.1,-.17,.52],[-.4,-.17,.46]],.036,m,g,60,10);for(let i=0;i<5;i++)add(g,new THREE.TorusGeometry(.17,.03,8,40),m,-.34,0,i*.045-.09,0,0,.2);g.rotation.x=.55},
+ torch(g){const w=woodM.clone();w.color.set(0x9a7a58);add(g,lathe([[0,-.62],[.035,-.62],[.042,-.5],[.04,0],[.052,.28],[0,.28]],20),w);const c=M(0x4a3a2a,0,.95,{bumpMap:foamB,bumpScale:3});for(let i=0;i<7;i++)add(g,new THREE.TorusGeometry(.062+.012*Math.sin(i),.026,8,30),c,0,.16+i*.038,0,Math.PI/2+.12*Math.sin(i*2),.1*Math.cos(i*3),0);const fl=(a,h,r,x)=>{const m=new THREE.MeshBasicMaterial({color:a,transparent:true,opacity:.62,depthWrite:false,blending:THREE.AdditiveBlending});add(g,lathe([[0,0],[r*.8,h*.1],[r,h*.26],[r*.62,h*.55],[r*.24,h*.82],[0,h]],28),m,x,.34,0)};fl(0xc8340a,.52,.15,0);fl(0xff7a14,.4,.11,.012);fl(0xffd27a,.25,.066,0);g.rotation.z=-.35},
+ flare(g){const b=M(0xb3261a,.05,.42),k=M(0x17181a,.2,.5);for(const x of[-.12,.12]){const o=new THREE.Group();g.add(o);o.position.set(x,x*.5,x);o.rotation.z=x*1.6;add(o,lathe([[0,-.5],[.075,-.5],[.078,-.48],[.078,.36],[.07,.38],[0,.38]],36),b);add(o,lathe([[.0795,-.18],[.0795,.1]],36),M(0xe9e2cf,0,.65));add(o,lathe([[.086,-.52],[.09,-.5],[.09,-.38],[.086,-.36]],36),k);add(o,lathe([[0,.56],[.08,.56],[.086,.54],[.086,.36],[.08,.34]],36),k);for(let i=0;i<20;i++)add(o,new THREE.BoxGeometry(.008,.15,.008),k,Math.cos(i*.314)*.087,.45,Math.sin(i*.314)*.087)}},
+ harpoon(g){const w=woodM.clone();w.color.set(0xa88660);const st=M(0xb8bec0,1,.24);add(g,lathe([[0,-1.1],[.026,-1.1],[.03,-1],[.03,.45],[.024,.5],[0,.5]],20),w);add(g,lathe([[.034,.36],[.036,.38],[.03,.56],[.014,.62],[.013,1.02],[0,1.02]],24),st);const s=new THREE.Shape();s.moveTo(0,.42);s.quadraticCurveTo(.06,.2,.1,-.02);s.lineTo(.03,.07);s.lineTo(-.03,.07);s.lineTo(-.1,-.02);s.quadraticCurveTo(-.06,.2,0,.42);const e=new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3});add(g,e,st,0,.92,-.006);for(let i=0;i<9;i++)add(g,new THREE.TorusGeometry(.034,.009,8,24),ROPE,0,.2+i*.017,0,Math.PI/2);g.rotation.z=-.95;g.rotation.y=.3;g.scale.setScalar(.72)}};
+const pics={};function pic(k){if(pics[k])return pics[k];const w=400,h=300,rt=new THREE.WebGLRenderTarget(w,h,{samples:4}),sc=new THREE.Scene(),c=new THREE.PerspectiveCamera(26,w/h,.1,20),g=new THREE.Group();itemG[k](g);sc.environment=scene.environment;const a=new THREE.DirectionalLight(0xfff0dc,3),b=new THREE.DirectionalLight(0xa9c6e4,1);a.position.set(-2,4,4);b.position.set(4,1,2);sc.add(a,b,g);c.position.set(0,.05,3.1);c.lookAt(0,.05,0);const old=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.setClearColor(0,0);renderer.clear();renderer.render(sc,c);const px=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,px);renderer.setRenderTarget(old);rt.dispose();const e=document.createElement('canvas');e.width=w;e.height=h;const q=e.getContext('2d'),d=q.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=((h-1-y)*w+x)*4;let m=0;for(let z=0;z<3;z++){d.data[i+z]=255*Math.pow(px[j+z]/255,1/2.2);m=Math.max(m,d.data[i+z])}d.data[i+3]=Math.max(px[j+3],k==='torch'?m:0)}q.putImageData(d,0,0);return pics[k]=e.toDataURL()}
+/* Good answers earn things; they are kept even if the fish gets away */
+function award(rare){const f=S.fish,t=rare||Math.random()<.18?1:0,ks=Object.keys(ITEMS).filter(k=>ITEMS[k].rare===t),k=ks[Math.floor(Math.random()*ks.length)];log.items=log.items||{};log.items[k]=(log.items[k]||0)+1;f.loot.push(k);save();chime(6);buzz([40,50,40,50,120]);return ITEMS[k].n}
 const drawEv=f=>{const w=DECK[f.k],e=Object.entries(w).filter(a=>a[0]!==f.last);let n=Math.random()*e.reduce((a,b)=>a+b[1],0);for(const[k,v]of e)if((n-=v)<0)return k;return e[0][0]};
 function startEv(k,quick){const f=S.fish,e=EV[k];f.last=k;f.ev={k,e,t:0,pre:(quick?.42:.62)*f.ez,d:e.d*(quick?.72:1)*(f.act===3?.9:1),good:0,n:0};if(e.dir)f.dir=e.dir;buzz(e.bz);knock(.5+f.rank*.25);
  const c=$('cue');c.hidden=false;c.className='pre';c.querySelector('g').innerHTML=IC[e.ic];c.querySelector('strong').textContent=e.cue}
 function endEv(){const f=S.fish,v=f.ev,win=v.good/v.n>.55;f.ev=null;f.mode='rest';$('cue').hidden=true;
- if(win){f.streak++;f.good++;f.best=Math.max(f.best,f.streak);f.st=Math.max(0,f.st-[.27,.17,.115][f.rank]*(1+.12*Math.min(f.streak-1,4)));chime(f.streak);hint(f.streak>2?`連續 ${f.streak} 次，漂亮！`:'漂亮！',1);f.msg=.8}
- else{f.streak=0;f.hk-=[.2,.25,.29][f.rank]/f.ez;f.cause=v.e.why;S.shake=.6;burst(1500,.9,.12,2);knock(1.4);buzz([120,30,60]);hint('釣組受損了！',1);f.msg=.9}
+ if(win){f.streak++;f.good++;f.fail=0;f.best=Math.max(f.best,f.streak);if(f.act===3)f.held=1;f.st=Math.max(0,f.st-[.27,.17,.115][f.rank]*(1+.12*Math.min(f.streak-1,4)));if(f.streak%3===0){const n=award(f.streak>=6);hint(`連續做對 ${f.streak} 次，獲得${n}！`,1);f.msg=1.5}else{chime(f.streak);hint('漂亮！',1);f.msg=.8}}
+ else{/* no meter to lose: the fish just gets its breath back and takes some line */f.streak=0;f.fail++;f.miss=1;f.st=Math.min(1,f.st+.06);f.push=f.act===3?0:2.5;S.shake=.45;knock(1.1);buzz([120,30,60]);if(f.fail>=[5,4,4][f.rank])return lose(v.e.why);hint(f.fail>=[4,3,3][f.rank]?'再失手，牠就要跑掉了！':'沒跟上，牠喘了口氣',1);f.msg=1}
  f.gap=f.q.length?.16:rr2(1.5,3.1)*(f.act===3?.5:f.rank===2?.8:1);
  if(!f.q.length&&f.act===2&&f.rank&&f.good>2&&!f.zig&&Math.random()<.45){f.zig=1;const a=Math.random()<.5;f.q=a?['left','right','left']:['right','left','right'];f.zz=1;f.gap=.8;hint('牠要連續變向了！',1);f.msg=1}
  if(f.act===1)f.act=2;
+ if(f.act===3&&!f.q.length&&!f.held){f.act=2;f.far=7;f.push=7;f.st=Math.max(f.st,.3);hint('沒守住，牠又衝出去了！',1);f.msg=1.3}
  if(f.act===3&&!f.q.length){f.done=1;f.st=Math.min(f.st,win?.05:.2);hint('就是現在，收上來！',1);f.msg=1.2;S.slow=.5}}
 function fight(dt){const f=S.fish,c=tk.c,D=S.drag*c.S;f.mt+=dt;f.msg-=dt;
  /* event clock */
@@ -507,10 +522,10 @@ function fight(dt){const f=S.fish,c=tk.c,D=S.drag*c.S;f.mt+=dt;f.msg-=dt;
  S.dist+=out*dt-gain;if(S.hold&&out<1)S.dist-=c.sp*dt*(1-out)*(f.mode==='run'?.3:f.done?1.7:.78);if(f.mode==='in')S.dist-=(S.dist>7?2.6:.6)*dt;
  f.st=Math.max(0,f.st-dt*S.ten/f.P*.013);
  const la=f.mode==='run'&&ev.e.dir?f.dir*.2*(ev.e.ok()?.15:1):f.mode==='rest'?-Math.sign(S.ang)*.05:0;S.ang=clamp(S.ang+la*dt+S.steer*.03*dt,-.5,.5);
- /* wear on the tackle */
- const hurt=(v,why)=>{f.hk-=v*dt;f.cause=why};f.slack=S.ten<.3&&f.mode!=='jump'?f.slack+dt:0;
- if(S.ten>c.S*.95)hurt(.55,'張力太高，線被拉斷了');if(f.slack>1.1)hurt(.2,'線鬆太久，魚脫鉤了');if(S.hold&&out>1.2&&f.mode!=='run')hurt(.045,'卸力太鬆又硬捲，線扭斷了');
- if(f.hk<=0){burst(2200,1.5,.08,2);return lose(f.cause+'。再來一次')}
+ /* only two plain ways to lose the line: far too tight, or slack for long */
+ f.slack=S.ten<.3&&f.mode!=='jump'?f.slack+dt:0;f.over=S.ten>c.S*.95?(f.over||0)+dt:Math.max(0,(f.over||0)-dt*2);f.miss=Math.max(0,f.miss-dt*.35);
+ if(f.push>0){const u=Math.min(f.push,dt*5);f.push-=u;S.dist+=u;S.slip=Math.max(S.slip,3)}
+ if(f.over>1.3){burst(2200,1.5,.08,2);return lose('張力太高，線斷了')}if(f.slack>3.2)return lose('線鬆太久，魚脫鉤了')
  if(S.dist>70)return lose('線全部被拉光了。空檔時多揚竿、多收線');
  /* shark */
  const el=T-f.t0;if(!f.shark&&!f.away&&el>f.sk&&S.dist>7&&f.act<3&&!f.ev){f.shark={d:12,t:0,a:rr2(-.5,.5)};shark.g.visible=true;boom();buzz([60,60,60,60,200]);S.shake=.3;hint('後面有鯊魚！快收，被追近就放開讓魚逃',1);f.msg=3}
@@ -518,16 +533,16 @@ function fight(dt){const f=S.fish,c=tk.c,D=S.drag*c.S;f.mt+=dt;f.msg-=dt;
   if(!S.hold)S.dist+=1.1*dt;const fx=Math.sin(S.ang)*S.dist,fz=-Math.cos(S.ang)*S.dist,aa=S.ang+.75*Math.sin(k.a+T*.35),x=fx+Math.sin(aa)*k.d,z=fz-Math.cos(aa)*k.d;const g=shark.g,mx=x-(k.x??x),mz=z-(k.z??z);if(Math.hypot(mx,mz)>1e-4){const y=Math.atan2(mz,-mx);k.y=k.y===undefined?y:k.y+Math.atan2(Math.sin(y-k.y),Math.cos(y-k.y))*Math.min(1,dt*3)}k.x=x;k.z=z;g.position.set(x,waveH(x,z,T)*.8-.04+.05*Math.sin(T*1.3)-(k.t<1?(1-k.t)*.8:0),z);g.rotation.set(0,k.y||0,Math.sin(T*4)*.03);shark.tl.position.z=Math.sin(T*4.4)*.16;
   if((k.r=(k.r||0)-dt)<0){k.r=.5;ripple(x,z,.6)}
   if(k.d<1.1){for(let i=0;i<3;i++)ripple(fx+rr2(-1,1),fz+rr2(-1,1),1.5);spray(fx,fz,90,2.6);splash(1.4);boom();S.shake=1;return lose('鯊魚把魚搶走了！下次早點放開讓魚逃，再搶時間收線')}
-  if(k.t>13||S.dist<5.2){f.shark=null;f.away=1;shark.g.visible=false;f.st=Math.max(0,f.st-.15);chime(5);hint('鯊魚放棄了！',1);f.msg=1.4}}
+  if(k.t>13||S.dist<5.2){f.shark=null;f.away=1;shark.g.visible=false;f.st=Math.max(0,f.st-.15);const n=award(1);hint(`甩掉鯊魚，獲得${n}！`,1);f.msg=1.8}}
  /* last stand at the pier, then the landing */
  if(S.dist<5&&f.act<3&&!f.ev&&!f.shark&&f.st>[.8,.5,.34][f.rank]&&(f.bolt||0)<f.rank+1){f.bolt=(f.bolt||0)+1;S.dist=5;f.gap=.15;f.q=['run'];f.far=rr2(4,8);S.shake=.45;splash(.7);spray(S.line.x,S.line.z,20,1.3);hint('牠還有力氣，又衝出去了！',1);f.msg=1.2}
  if(f.far>0&&f.mode==='run'){const u=Math.min(f.far,dt*4);f.far-=u;S.dist+=u}
  if(S.dist<5&&f.act<3&&!f.ev&&!f.q.length){f.act=3;f.shark=null;shark.g.visible=false;if(f.rank===0&&f.st<.5){f.done=1}else{S.dist=5;f.q=Array.from({length:f.rank+1},()=>{const k=drawEv(f);f.last=k;return k});f.gap=.7;f.zz=1;hint('牠看到棧橋了，最後一搏！',1);f.msg=1.3;S.shake=.4;boom()}}
  if(f.done&&!f.ev&&S.dist<3.4)return land1();if(S.dist<3.3)S.dist=3.3;
  /* mood */
- const h=clamp(.12+(1-f.hk)*.42+(f.act===3?.4:0)+(f.shark?.3+.5*clamp(1-f.shark.d/9):0)+(f.ev?.12:0)+f.rank*.07);S.heat+=(h-S.heat)*(1-Math.exp(-dt*2.2));mood(S.heat,dt);
+ const h=clamp(.12+f.miss*.3+.3*clamp(S.ten/c.S-.5)+(f.act===3?.4:0)+(f.shark?.3+.5*clamp(1-f.shark.d/9):0)+(f.ev?.12:0)+f.rank*.07);S.heat+=(h-S.heat)*(1-Math.exp(-dt*2.2));mood(S.heat,dt);
  if(f.msg<0&&!f.ev){hint(f.shark?(f.shark.d<4.5?'太近了，放開讓魚逃！':'趁牠還遠，快收'):f.slack>.6?'線鬆了，快收線':S.ten>c.S*.86?'張力過高，放鬆卸力':f.done?'收上來！':f.bank>.9?'放低竿子，同時收線':'空檔！揚竿，再邊放低邊收線',f.shark&&f.shark.d<4.5)}else if(f.ev&&f.msg<0)hint('');
- $('fDist').textContent=f.shark?`魚 ${S.dist.toFixed(0)} 公尺，鯊魚離牠 ${f.shark.d.toFixed(0)} 公尺`:`距離 ${S.dist.toFixed(1)} 公尺`;$('fTen').textContent=out>.15?'出線中':`張力 ${S.ten.toFixed(1)} 公斤`;$('mSt').style.width=f.st*100+'%';$('mHk').style.width=clamp(f.hk)*100+'%';$('mHk').classList.toggle('low',f.hk<.4);
+ $('fDist').textContent=f.shark?`魚 ${S.dist.toFixed(0)} 公尺，鯊魚離牠 ${f.shark.d.toFixed(0)} 公尺`:`距離 ${S.dist.toFixed(1)} 公尺`;{const n=f.streak%3;if(S.pp!==n){S.pp=n;$('fIt').innerHTML='道具'+[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}}$('mSt').style.width=f.st*100+'%';
  const B=$('bar').children;B[0].style.left=clamp(S.ten/c.S)*100+'%';B[1].style.left=S.drag*100+'%'}
 
 const eye=V(0,2.72,0),tmp=V(),orb={a:-.95,b:.12,r:.46,d:0};let look=V(0,1.9,-10),lookNow=V(0,2.2,-10);
@@ -563,7 +578,7 @@ function step(dt){if(S.slow>0){S.slow-=dt;dt*=.42}T+=dt;tilt(dt);haptic();if((S.
  const zf=Math.tan(cam.fov*Math.PI/360)/Math.tan(25*Math.PI/180),wx=Math.min(.27,.17*asp);
  tmp.set(wx*zf+S.steer*.02,-.2*zf-.02-por*.03,-.66).applyMatrix4(cam.matrixWorld);if(S.m==='fight'){/* the whole outfit is hauled forward and down, and shudders, as load grows */const w=S.load||0,tr=br*w*w*.0045;tmp.addScaledVector(V(S.pull.x*.09,-.05,-.13),w*zf);tmp.x+=Math.sin(T*61)*tr;tmp.y+=Math.sin(T*53)*tr}tk.all.visible=S.m!=='catch';lineO.visible=S.m!=='catch'&&!(S.m==='idle'&&dino.on());
  const line=poseRod(tmp,S.yaw,S.pitch,S.bend,S.pull);if(['idle','charge','title'].includes(S.m)){end.copy(tip).add(V(Math.sin(T*1.1)*.03,-.55,.02));sag=0;flo.visible=!dino.on();flo.position.copy(end);flo.position.y-=.12;flo.scale.setScalar(.5);flo.rotation.set(0,0,Math.sin(T*1.1)*.05)}drawLine(line,end,sag);
- if(S.m==='catch'){const g=f.g,L=f.len/100;f.rot+=dt;const big=.62;g.scale.setScalar(big);const px=asp>1?-.13*asp*.5:0,py=asp>1?.03:.13;g.position.set(px,py,-(asp>1?.92:1.05)).applyMatrix4(cam.matrixWorld);g.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.1,Math.sin(f.rot*.55)*.5,.05+Math.sin(f.rot*1.1)*.02)));g.userData.ph.value=f.rot*3.2;g.userData.amp.value=.035;S.fov=50;look.set(-2,1.6,-10)}
+ if(S.m==='catch'){const g=f.g,L=f.len/100;f.rot+=dt;const big=.62;g.scale.setScalar(big);const px=asp>1?-.13*asp*.5:0,py=asp>1?.03:.21;g.position.set(px,py,-(asp>1?.92:1.05)).applyMatrix4(cam.matrixWorld);g.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.1,Math.sin(f.rot*.55)*.5,.05+Math.sin(f.rot*1.1)*.02)));g.userData.ph.value=f.rot*3.2;g.userData.amp.value=.035;S.fov=50;look.set(-2,1.6,-10)}
  for(let i=0;i<DN;i++)if(dp[i*3+1]>-1){dv[i].y-=9.8*dt;dp[i*3]+=dv[i].x*dt;dp[i*3+1]+=dv[i].y*dt;dp[i*3+2]+=dv[i].z*dt;if(dp[i*3+1]<-.1)dp[i*3+1]=-50}dg.attributes.position.needsUpdate=true}
 
 /* ---------- tackle viewer ---------- */
@@ -581,7 +596,7 @@ $('bGear').onclick=()=>{if(S.m==='loading')return;audio();if(S.m==='gear')return
 const shots={};function shoot(k){if(shots[k])return shots[k];const w=900,h=430,rt=new THREE.WebGLRenderTarget(w,h,{samples:4}),sc=new THREE.Scene(),c=new THREE.PerspectiveCamera(20,w/h,.1,20),g=FISH[k],par=g.parent;sc.environment=scene.environment;const a=new THREE.DirectionalLight(0xfff3e2,2.6),b=new THREE.DirectionalLight(0xbfd4ea,.7);a.position.set(-2,4,5);b.position.set(3,-2,3);sc.add(a,b,g);const v=g.visible,sl=g.scale.x,po=g.position.clone(),qu=g.quaternion.clone();g.visible=true;g.scale.setScalar(1);g.position.set(-.05,0,0);g.quaternion.identity();g.userData.amp.value=.012;c.position.set(0,.02,k==='bream'?1.6:1.44);c.aspect=w/h;c.position.z*=.99;c.fov=k==='bream'?21:20;c.updateProjectionMatrix();
  sc.background=null;renderer.setRenderTarget(rt);renderer.setClearColor(0,0);renderer.clear();renderer.render(sc,c);const px=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,px);renderer.setRenderTarget(null);g.visible=v;g.scale.setScalar(sl);g.position.copy(po);g.quaternion.copy(qu);par.add(g);rt.dispose();const e=document.createElement('canvas');e.width=w;e.height=h;const q=e.getContext('2d'),d=q.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,j=((h-1-y)*w+x)*4;for(let z=0;z<3;z++)d.data[i+z]=255*Math.pow(px[j+z]/255,1/2.2);d.data[i+3]=px[j+3]}q.putImageData(d,0,0);return shots[k]=e}
 const closeBook=()=>{$('book').hidden=true;S.pause=false};
-$('bBook').onclick=()=>{if(S.m==='loading')return;S.pause=true;hush();rig();$('kList').innerHTML=Object.entries(SP).map(([k,s])=>{const l=log[k];return`<article><div data-f="${k}"></div><div><h3>${s.n}</h3><em>${s.lat}，${s.min} 到 ${s.max} 公分</em><strong>${s.ty}</strong><p>${s.d}</p><strong>${l?`釣過 ${l.n} 條，最大 ${l.len.toFixed(1)} 公分、${l.kg.toFixed(2)} 公斤`:'還沒釣到'}</strong></div></article>`}).join('');document.querySelectorAll('[data-f]').forEach(e=>{const c=shoot(e.dataset.f);c.setAttribute('role','img');c.setAttribute('aria-label',SP[e.dataset.f].n+'側面圖');e.append(c)});$('book').hidden=false;$('kClose').focus()};$('kClose').onclick=closeBook;
+$('bBook').onclick=()=>{if(S.m==='loading')return;S.pause=true;hush();rig();$('bag').innerHTML=Object.entries(ITEMS).map(([k,i])=>{const n=log.items?.[k]||0;return`<div class="${n?'':'no'}"><img src="${pic(k)}" alt="${i.n}"><b>${i.n}${n?` × ${n}`:''}</b>${i.d}</div>`}).join('');$('kList').innerHTML=Object.entries(SP).map(([k,s])=>{const l=log[k];return`<article><div data-f="${k}"></div><div><h3>${s.n}</h3><em>${s.lat}，${s.min} 到 ${s.max} 公分</em><strong>${s.ty}</strong><p>${s.d}</p><strong>${l?`釣過 ${l.n} 條，最大 ${l.len.toFixed(1)} 公分、${l.kg.toFixed(2)} 公斤`:'還沒釣到'}</strong></div></article>`}).join('');document.querySelectorAll('[data-f]').forEach(e=>{const c=shoot(e.dataset.f);c.setAttribute('role','img');c.setAttribute('aria-label',SP[e.dataset.f].n+'側面圖');e.append(c)});$('book').hidden=false;$('kClose').focus()};$('kClose').onclick=closeBook;
 $('bSnd').onclick=()=>{sndOn=!sndOn;audio();if(mg)mg.gain.value=sndOn?1.7:0;$('bSnd').textContent='聲音：'+(sndOn?'開':'關');$('bSnd').setAttribute('aria-pressed',sndOn)};
 
 /* ---------- phone as the rod: tilt / swing steering ---------- */
