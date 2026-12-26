@@ -2,6 +2,18 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>滄龍海域</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="滄龍海域">
+<meta property="og:title" content="滄龍海域">
+<meta property="og:description" content="你釣魚，牠釣你。手機就是釣竿，造船出海、登上恐龍島，點開就能玩，免下載。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://gccintw-tysen.github.io/Fishing/?v=2">
+<meta property="og:image" content="https://gccintw-tysen.github.io/Fishing/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="滄龍從海中張開大嘴撲向小船">
+<meta name="description" content="你釣魚，牠釣你。手機就是釣竿，造船出海、登上恐龍島，點開就能玩，免下載。">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f6f1e6;--dim:#d3d0c6;--panel:rgba(18,27,32,.82);--rule:rgba(246,241,230,.2);--hot:#ff6a3d;--ok:#9fd0b6}
@@ -1489,7 +1501,7 @@ $('dm').onclick=()=>setDrag(-.07);$('dp').onclick=()=>setDrag(.07);
 addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(!$('inv').hidden)return;if(!$('man').hidden){if(e.key==='Escape')closeMan();return}if(!$('map').hidden){if(e.key==='Escape')$('mClose').click();return}if(!$('rank').hidden){if(e.key==='Escape')closeRank();return}if(ISL.on&&$('book').hidden)return;if(e.key==='Escape'){if(!$('book').hidden)closeBook();else if(S.m==='gear')closeGear();return}if(!$('book').hidden||e.target.closest('button')&&e.code==='Space')return;if(e.code==='Space'){e.preventDefault();if(!e.repeat&&S.m!=='title'&&S.m!=='gear'&&S.m!=='catch')down()}if(e.code==='KeyA'||e.code==='ArrowLeft')S.key=-1;if(e.code==='KeyD'||e.code==='ArrowRight')S.key=1;if(e.code==='KeyW'||e.code==='ArrowUp')S.kl=1;if(e.code==='KeyS'||e.code==='ArrowDown')S.kl=-1;if(e.code==='KeyE')setDrag(.04);if(e.code==='KeyQ')setDrag(-.04)});
 addEventListener('keyup',e=>{if(e.code==='Space')up();if(/KeyA|KeyD|ArrowL|ArrowR/.test(e.code))S.key=0;if(/KeyW|KeyS|ArrowU|ArrowDown/.test(e.code))S.kl=0});addEventListener('visibilitychange',()=>{if(document.hidden){hush();AC?.suspend()}else AC?.resume()});addEventListener('blur',()=>{ISL.key.f=ISL.key.t=ISL.key.run=0;ISL.up();S.hold=false;S.key=S.kl=0;if(S.m==='charge')idle()});
 $('bCopy').onclick=async()=>{const u=$('cpMsg').textContent;try{await navigator.clipboard.writeText(u);$('bCopy').textContent='已複製，請貼到瀏覽器'}catch(e){getSelection().selectAllChildren($('cpMsg'));$('bCopy').textContent='請長按下方網址複製'}};
-$('cpMsg').textContent=location.href.split(/[?#]/)[0];
+$('cpMsg').textContent=location.href.split(/[?#]/)[0]+'?v=2';
 const arm=()=>{if(touch&&navigator.vibrate)HP.ok=navigator.vibrate(35)};
 $('bStart').onclick=async()=>{if(!commitName())return;NET.live=true;NET.soon();setSnd(true);arm();await askTilt();if(S.m!=='title')return;$('start').hidden=true;document.activeElement.blur();idle();firstMan('hb')};
 $('bTilt').onclick=async()=>{if(TL.on||!TL.use){TL.use=!TL.use;if(!TL.use)hush();else{TL.r0=null;TL.use&&await askTilt()}}else{await askTilt()}if(TL.on||!TL.use){$('bTilt').textContent='體感'+(TL.use?'開':'關');$('bTilt').setAttribute('aria-pressed',TL.use)}if(!TL.use)S.want=S.wl=0};
