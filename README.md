@@ -1,6 +1,6 @@
-# 巨釣群島
+# 滄龍海域
 
-![巨釣群島宣傳海報](docs/poster.jpg)
+![滄龍海域宣傳海報](docs/poster.jpg)
 
 寫實風格的 3D 釣魚遊戲原型，用手機瀏覽器（Android Chrome、iPhone Safari）遊玩時，手機就是釣竿。
 
