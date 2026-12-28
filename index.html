@@ -2950,11 +2950,11 @@ const WXA=(w,m,at)=>{ // reads the two forecasts and says where things stand; at
  let k,T,s;
  if(now){k='good';T=dT>=3?`回暖了，比昨天高 ${dT} 度`:yL>.5?'天氣轉好了':'現在天氣不錯';s=`適合出門釣魚，好天氣大約到 ${H[e0-1].h+1} 點。`+(tb?`明天${worst(tm).why}，把握今天。`:'')}
  else{const w0=nx?sp(nx):'',dk=!o.lv;k=nx?'wait':'bad';
-  T=o.lv?(yL<.4&&yb.length?`天氣轉壞了，${o.why}`:`現在${o.why}`):dT>=3?`回暖了，比昨天高 ${dT} 度`:o.h>=15||o.h<6?'天黑了，先別出門':'好天氣快結束了';
-  s=(dk&&o.h>=15&&o.h<18?'今天快天黑了。':'')+(nx?`${w0}適合釣魚。${H[nx[0]].d===D0?'先在這裡練竿，等天氣轉好。':'在那之前，先在家玩這個遊戲。'}`:`接下來三天都沒有適合釣魚的好天氣，${dk?'':'出門要小心，'}在家釣最舒服。`)}
+  T=o.lv?(yL<.4&&yb.length?`天氣轉壞了，${o.why}`:`現在${o.why}`):dT>=3?`回暖了，比昨天高 ${dT} 度`:o.h>=18||o.h<6?'天黑了，先別出門':o.h>=15?'天氣不錯，但快天黑了':'好天氣快結束了';
+  s=(dk&&dT>=3&&o.h>=15&&o.h<18?'今天快天黑了。':'')+(nx?`${w0}適合釣魚。${H[nx[0]].d===D0?'先在這裡練竿，等天氣轉好。':'在那之前，先在家玩這個遊戲。'}`:`接下來三天都沒有適合釣魚的好天氣，${dk?'':'出門要小心，'}在家釣最舒服。`)}
  let rn=0;for(let i=Math.max(0,i0-24);i<Math.min(H.length,i0+12);i++)rn+=H[i].r;
  const days=[];for(const x of H){if(x.d<D0)continue;let q=days.find(z=>z.d===x.d);if(!q){if(days.length>3)continue;days.push(q={d:x.d,n:dn(x.d),L:[]})}q.L.push(x)}
- for(const q of days){const T=q.L.map(x=>x.T).filter(x=>x!==null),V=q.L.filter(x=>x.day&&(x.d!==D0||x.h>=o.h)),wv=q.L.map(x=>x.wv).filter(x=>x!==null);q.hi=Math.round(Math.max(...T));q.lo=Math.round(Math.min(...T));q.wv=wv.length?Math.max(...wv):null;const g=V.filter(x=>!x.lv).length;q.lv=V.length<2?-1:g>=V.length*.6?0:g>=3?1:2;q.why=V.length<2?'天黑了':q.lv===0?'適合釣魚':q.lv===1?'部分時段適合':worst(V).why}
+ for(const q of days){const T=q.L.map(x=>x.T).filter(x=>x!==null),V=q.L.filter(x=>x.day&&(x.d!==D0||x.h>=o.h)),wv=q.L.map(x=>x.wv).filter(x=>x!==null);q.hi=Math.round(Math.max(...T));q.lo=Math.round(Math.min(...T));q.wv=wv.length?Math.max(...wv):null;const g=V.filter(x=>!x.lv).length;q.lv=V.length<2?-1:g>=V.length*.6?0:g>=3?1:2;q.why=V.length<2?o.h<18?'快天黑了':'天黑了':q.lv===0?'適合釣魚':q.lv===1?'部分時段適合':worst(V).why}
  return{k,T,s,o,dT,days,rn,sea:o.wv!==null,sig:`${k}|${T.replace(/\d+/,'')}|${nx?H[nx[0]].d:''}|${D0}`}};
 const WX=(()=>{
  const P=[['基隆',25.16,121.76],['新北貢寮',25.03,121.95],['桃園永安',24.99,121.01],['新竹南寮',24.85,120.92],['苗栗龍鳳',24.7,120.85],['台中梧棲',24.29,120.51],['彰化鹿港',24.08,120.4],['雲林箔子寮',23.63,120.14],['嘉義布袋',23.38,120.13],['台南安平',22.99,120.15],['高雄',22.61,120.26],['屏東東港',22.46,120.43],['墾丁',21.94,120.79],['小琉球',22.34,120.37],['台東富岡',22.79,121.2],['花蓮',23.98,121.63],['宜蘭烏石港',24.87,121.84],['澎湖馬公',23.56,119.56],['金門',24.43,118.32],['馬祖南竿',26.16,119.95]],KEY='jdqd-wx',box=$('wx'),pill=$('wxB'),bub=$('wxT');
